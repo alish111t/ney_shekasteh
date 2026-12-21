@@ -5,7 +5,7 @@ class GalleryPage extends StatelessWidget {
 
     @override
       Widget build(BuildContext context) {
-          final List> photos = [
+          final List photos = [
                 {'title': 'جلسه هفتگی آذرماه', 'date': 'آذر ۱۴۰۵'},
                       {'title': 'مراسم شب قدر', 'date': 'فروردین ۱۴۰۵'},
                             {'title': 'دیدار با طلاب و شاگردان', 'date': 'بهمن ۱۴۰۴'},

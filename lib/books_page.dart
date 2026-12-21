@@ -5,7 +5,7 @@ class BooksPage extends StatelessWidget {
 
     @override
       Widget build(BuildContext context) {
-          final List> books = [
+          final List books = [
                 {
                         'title': 'آداب سلوک و معرفت نفس',
                                 'summary': 'مجموعه‌ای از مباحث اخلاقی و سیر و سلوک ویژه عموم علاقه‌مندان و جوانان.',

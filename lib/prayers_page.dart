@@ -5,7 +5,7 @@ class PrayersPage extends StatelessWidget {
 
     @override
       Widget build(BuildContext context) {
-          final List> practices = [
+          final List practices = [
                 {
                         'title': 'ذکر و دستور عبادی ۱ (نمونه)',
                                 'subtitle': 'زمان انجام: بعد از نماز صبح',

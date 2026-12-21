@@ -5,7 +5,7 @@ class AnnouncementsPage extends StatelessWidget {
 
     @override
       Widget build(BuildContext context) {
-          final List> announcements = [
+          final List announcements = [
                 {
                         'title': 'برگزاری جلسه هفتگی پنج‌شنبه',
                                 'date': '۱ دی ۱۴۰۵',

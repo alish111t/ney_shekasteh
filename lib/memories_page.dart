@@ -5,7 +5,7 @@ class MemoriesPage extends StatelessWidget {
 
     @override
       Widget build(BuildContext context) {
-          final List> memories = [
+          final List memories = [
                 {
                         'title': 'تواضع در محضر شاگردان',
                                 'narrator': 'به نقل از یکی از شاگردان قدیمی',
