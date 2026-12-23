@@ -15,6 +15,7 @@ import 'auth_page.dart';
 import 'poems_page.dart';
 import 'student_audio_page.dart';
 import 'privacy_page.dart';
+import 'update_service.dart';
 
 // برای انتشار نهایی در بازار، مایکت، گوگل‌پلی و اپ‌استور این را false کنید
 const bool showAdminButton = true;
@@ -59,6 +60,7 @@ class _HomePageState extends State {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _showAnnouncementPopup();
+      UpdateService.checkForUpdate(context);
     });
   }
 
