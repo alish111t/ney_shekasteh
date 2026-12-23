@@ -70,6 +70,19 @@ class AppStore extends ChangeNotifier {
     },
   ];
 
+  final List otherAudios = [
+    {
+      'id': 'oa1',
+      'title': 'فایل صوتی نمونه',
+      'year': '1405',
+      'url': '',
+      'fileName': 'other_audio.mp3',
+      'views': 0,
+      'likes': 0,
+      'downloads': 0,
+    },
+  ];
+
   final List books = [
     {
       'id': 'b1',
@@ -80,6 +93,58 @@ class AppStore extends ChangeNotifier {
       'views': 180,
       'likes': 52,
       'downloads': 78,
+    },
+  ];
+
+  final List poems = [
+    {
+      'id': 'p1',
+      'title': 'شعر نمونه حاج آقا',
+      'year': '1405',
+      'url': '',
+      'fileName': '',
+      'views': 0,
+      'likes': 0,
+      'downloads': 0,
+    },
+  ];
+
+  final List prayers = [
+    {
+      'id': 'pr1',
+      'title': 'اعمال عبادی نمونه',
+      'year': '1405',
+      'url': '',
+      'fileName': '',
+      'views': 0,
+      'likes': 0,
+      'downloads': 0,
+    },
+  ];
+
+  final List gallery = [
+    {
+      'id': 'g1',
+      'title': 'تصویر نمونه گالری',
+      'year': '1405',
+      'url': '',
+      'fileName': 'sample.jpg',
+      'views': 0,
+      'likes': 0,
+      'downloads': 0,
+    },
+  ];
+
+  final List memories = [
+    {
+      'id': 'm1',
+      'title': 'خاطره نمونه استاد',
+      'year': '1405',
+      'url': '',
+      'fileName': '',
+      'views': 0,
+      'likes': 0,
+      'downloads': 0,
     },
   ];
 
@@ -125,17 +190,32 @@ class AppStore extends ChangeNotifier {
       _sumField(clips, 'views') +
       _sumField(videos, 'views') +
       _sumField(audios, 'views') +
-      _sumField(books, 'views');
+      _sumField(otherAudios, 'views') +
+      _sumField(books, 'views') +
+      _sumField(poems, 'views') +
+      _sumField(prayers, 'views') +
+      _sumField(gallery, 'views') +
+      _sumField(memories, 'views');
 
   int get totalLikes =>
       _sumField(clips, 'likes') +
       _sumField(videos, 'likes') +
       _sumField(audios, 'likes') +
-      _sumField(books, 'likes');
+      _sumField(otherAudios, 'likes') +
+      _sumField(books, 'likes') +
+      _sumField(poems, 'likes') +
+      _sumField(prayers, 'likes') +
+      _sumField(gallery, 'likes') +
+      _sumField(memories, 'likes');
 
   int get totalDownloads =>
       _sumField(clips, 'downloads') +
       _sumField(videos, 'downloads') +
       _sumField(audios, 'downloads') +
-      _sumField(books, 'downloads');
+      _sumField(otherAudios, 'downloads') +
+      _sumField(books, 'downloads') +
+      _sumField(poems, 'downloads') +
+      _sumField(prayers, 'downloads') +
+      _sumField(gallery, 'downloads') +
+      _sumField(memories, 'downloads');
 }

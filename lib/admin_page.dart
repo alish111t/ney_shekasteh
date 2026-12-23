@@ -156,9 +156,15 @@ class _AdminDashboardPageState extends State {
     'پیشخوان',
     'آمار و گزارش‌ها',
     'مدیریت اطلاعیه‌ها',
+    'مدیریت کلیپ‌های کوتاه',
     'مدیریت ویدیوهای جلسات',
     'مدیریت صوت‌های سخنرانی',
+    'مدیریت فایل‌های صوتی دیگر',
     'مدیریت تالیفات و کتاب‌ها',
+    'مدیریت اشعار حاج آقا',
+    'مدیریت اعمال عبادی',
+    'مدیریت گالری تصاویر',
+    'مدیریت خاطرات استاد',
     'صفحه معرفی حاج آقا',
     'لینک شبکه‌های اجتماعی',
   ];
@@ -167,9 +173,15 @@ class _AdminDashboardPageState extends State {
     Icons.dashboard_outlined,
     Icons.bar_chart_outlined,
     Icons.campaign_outlined,
+    Icons.movie_outlined,
     Icons.video_library_outlined,
     Icons.headphones_outlined,
+    Icons.library_music_outlined,
     Icons.menu_book_outlined,
+    Icons.auto_stories_outlined,
+    Icons.auto_awesome_outlined,
+    Icons.photo_library_outlined,
+    Icons.forum_outlined,
     Icons.person_outline,
     Icons.share_outlined,
   ];
@@ -264,14 +276,26 @@ class _AdminDashboardPageState extends State {
       case 2:
         return _buildAnnouncementsManager();
       case 3:
-        return _buildMediaManager('ویدیو', store.videos, Icons.video_library);
+        return _buildMediaManager('کلیپ کوتاه', store.clips, Icons.movie);
       case 4:
-        return _buildMediaManager('صوت', store.audios, Icons.headphones);
+        return _buildMediaManager('ویدیو', store.videos, Icons.video_library);
       case 5:
-        return _buildMediaManager('کتاب / PDF', store.books, Icons.menu_book);
+        return _buildMediaManager('صوت سخنرانی', store.audios, Icons.headphones);
       case 6:
-        return _buildBioEditor();
+        return _buildMediaManager('فایل صوتی دیگر', store.otherAudios, Icons.library_music);
       case 7:
+        return _buildMediaManager('کتاب / PDF', store.books, Icons.menu_book);
+      case 8:
+        return _buildMediaManager('شعر', store.poems, Icons.auto_stories);
+      case 9:
+        return _buildMediaManager('عمل عبادی', store.prayers, Icons.auto_awesome);
+      case 10:
+        return _buildMediaManager('تصویر', store.gallery, Icons.photo_library);
+      case 11:
+        return _buildMediaManager('خاطره', store.memories, Icons.forum);
+      case 12:
+        return _buildBioEditor();
+      case 13:
         return _buildSocialLinksEditor();
       default:
         return _buildOverview();
@@ -289,9 +313,15 @@ class _AdminDashboardPageState extends State {
             _statCard('کل بازدیدها', '${store.totalViews}', Icons.visibility, const Color(0xFF0F4C5C)),
             _statCard('کل لایک‌ها', '${store.totalLikes}', Icons.favorite, Colors.redAccent),
             _statCard('کل دانلودها', '${store.totalDownloads}', Icons.download, const Color(0xFF2F855A)),
+            _statCard('کلیپ‌ها', '${store.clips.length}', Icons.movie, const Color(0xFFD69E2E)),
             _statCard('ویدیوها', '${store.videos.length}', Icons.video_library, const Color(0xFF2B6CB0)),
-            _statCard('صوت‌ها', '${store.audios.length}', Icons.headphones, const Color(0xFFC89B3C)),
+            _statCard('صوت‌های سخنرانی', '${store.audios.length}', Icons.headphones, const Color(0xFFC89B3C)),
+            _statCard('صوت‌های دیگر', '${store.otherAudios.length}', Icons.library_music, const Color(0xFF319795)),
             _statCard('کتاب‌ها', '${store.books.length}', Icons.menu_book, const Color(0xFF6B46C1)),
+            _statCard('اشعار', '${store.poems.length}', Icons.auto_stories, const Color(0xFF9B2C2C)),
+            _statCard('اعمال عبادی', '${store.prayers.length}', Icons.auto_awesome, const Color(0xFF2C7A7B)),
+            _statCard('گالری تصاویر', '${store.gallery.length}', Icons.photo_library, const Color(0xFF3182CE)),
+            _statCard('خاطرات استاد', '${store.memories.length}', Icons.forum, const Color(0xFFDD6B20)),
           ],
         ),
         const SizedBox(height: 24),
@@ -331,11 +361,23 @@ class _AdminDashboardPageState extends State {
           ],
         ),
         const SizedBox(height: 24),
+        _buildAnalyticsGroup('آمار کلیپ‌های کوتاه', store.clips, Icons.movie),
+        const SizedBox(height: 16),
         _buildAnalyticsGroup('آمار ویدیوهای جلسات', store.videos, Icons.video_library),
         const SizedBox(height: 16),
         _buildAnalyticsGroup('آمار صوت‌های سخنرانی', store.audios, Icons.headphones),
         const SizedBox(height: 16),
+        _buildAnalyticsGroup('آمار فایل‌های صوتی دیگر', store.otherAudios, Icons.library_music),
+        const SizedBox(height: 16),
         _buildAnalyticsGroup('آمار تالیفات و کتاب‌ها', store.books, Icons.menu_book),
+        const SizedBox(height: 16),
+        _buildAnalyticsGroup('آمار اشعار حاج آقا', store.poems, Icons.auto_stories),
+        const SizedBox(height: 16),
+        _buildAnalyticsGroup('آمار اعمال عبادی', store.prayers, Icons.auto_awesome),
+        const SizedBox(height: 16),
+        _buildAnalyticsGroup('آمار گالری تصاویر', store.gallery, Icons.photo_library),
+        const SizedBox(height: 16),
+        _buildAnalyticsGroup('آمار خاطرات استاد', store.memories, Icons.forum),
       ],
     );
   }
